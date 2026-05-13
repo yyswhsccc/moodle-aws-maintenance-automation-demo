@@ -1,0 +1,9 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+
+# Load alert credentials from /etc/moodle-notify.env in production.
+# ALERT_EMAIL_PASSWORD is intentionally not stored in this demo cron file.
+
+# 每天 09:00 以 ubuntu 用户执行
+0 9 * * * ubuntu /usr/bin/python3 /home/ubuntu/disk_alert.py >> /var/log/disk_alert.log 2>&1

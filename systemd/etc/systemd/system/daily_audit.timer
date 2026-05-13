@@ -1,0 +1,11 @@
+[Unit]
+Description=Run daily audit at 03:25 local time
+
+[Timer]
+OnCalendar=*-*-* 03:25:00
+RandomizedDelaySec=2m
+Persistent=true
+Unit=daily_audit.service
+
+[Install]
+WantedBy=timers.target

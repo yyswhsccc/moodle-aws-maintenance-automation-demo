@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# 每周执行一次，低优先级，日志写 /var/log/moodle/snap-prune.log
+17 3 * * 0 root ionice -c3 nice -n 10 /usr/local/sbin/c2a_snap_prune.sh

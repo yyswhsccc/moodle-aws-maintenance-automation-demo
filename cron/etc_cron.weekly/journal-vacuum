@@ -1,0 +1,5 @@
+#!/bin/bash
+# 尝试把日志控制在 <=200M 且只留近 7 天
+/usr/bin/journalctl --rotate
+/usr/bin/journalctl --vacuum-size=200M
+/usr/bin/journalctl --vacuum-time=7d

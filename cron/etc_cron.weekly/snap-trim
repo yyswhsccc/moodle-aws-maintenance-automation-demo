@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+exec >>/var/log/snap-trim.log 2>&1
+echo "[$(date '+%F %T')] snap-trim start"
+snap list --all | awk '/disabled/{print $1, $3}' | while read n r; do snap remove "$n" --revision="$r" || true; done
+find /var/lib/snapd/cache -type f -mtime +7 -delete 2>/dev/null || true
+echo "[$(date '+%F %T')] snap-trim done"

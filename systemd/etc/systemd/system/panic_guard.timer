@@ -1,0 +1,9 @@
+[Unit]
+Description=Run panic_guard every 2 min
+[Timer]
+OnCalendar=*:0/2
+RandomizedDelaySec=10s
+Persistent=true
+Unit=panic_guard.service
+[Install]
+WantedBy=timers.target

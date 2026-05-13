@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# 02:00 生成压缩版 DB 备份（root 读 /root/.my.cnf）
+0 2 * * * root mysqldump --defaults-extra-file=/root/.my.cnf --single-transaction --quick --routines --events --triggers moodle_db | gzip -9 > /var/moodlebackups/db-$(date +\%F)-0200.sql.gz

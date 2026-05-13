@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+# 删除已禁用的旧修订
+/usr/bin/snap list --all | awk '/disabled/{print $1, $3}' | while read pkg rev; do
+  /usr/bin/snap remove "$pkg" --revision="$rev" || true
+done
+# 清理 snap 缓存（>7 天）
+find /var/lib/snapd/cache -type f -mtime +7 -print -delete 2>/dev/null || true

@@ -1,0 +1,2 @@
+apt-get -qq autoclean
+apt-get -qq autoremove --purge

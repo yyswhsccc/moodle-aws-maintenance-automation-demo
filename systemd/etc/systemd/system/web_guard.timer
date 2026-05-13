@@ -1,0 +1,9 @@
+[Unit]
+Description=Run web_guard every 5 min (staggered)
+[Timer]
+OnCalendar=*:2/5
+RandomizedDelaySec=20s
+Persistent=true
+Unit=web_guard.service
+[Install]
+WantedBy=timers.target

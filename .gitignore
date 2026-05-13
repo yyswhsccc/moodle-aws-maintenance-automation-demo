@@ -1,0 +1,15 @@
+.env
+*.env
+*.pem
+*.key
+*.crt
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.tgz
+*.zst
+*.bak
+*.log
+.DS_Store
+__pycache__/

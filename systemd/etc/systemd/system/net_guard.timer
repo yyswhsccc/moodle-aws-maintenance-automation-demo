@@ -1,0 +1,9 @@
+[Unit]
+Description=Run net_guard every 5 min
+[Timer]
+OnCalendar=*:0/5
+RandomizedDelaySec=20s
+Persistent=true
+Unit=net_guard.service
+[Install]
+WantedBy=timers.target
